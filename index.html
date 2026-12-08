@@ -1,1 +1,272 @@
-Start here to replace this in AI
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Your Name – Creative Developer</title>
+  <meta name="description" content="Portfolio of Your Name, a creative developer who builds fast, accessible, memorable websites. Replace this with your own one-sentence summary.">
+
+  <!-- Fonts: Anton (condensed display, like the reference hero) + Instrument Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (Play CDN, pinned). Dark mode follows the browser setting. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          colors: {
+            hero: 'rgb(var(--hero) / <alpha-value>)',
+            heroink: 'rgb(var(--heroink) / <alpha-value>)',
+            bg: 'rgb(var(--bg) / <alpha-value>)',
+            card: 'rgb(var(--card) / <alpha-value>)',
+            ink: 'rgb(var(--ink) / <alpha-value>)',
+            muted: 'rgb(var(--muted) / <alpha-value>)',
+            line: 'rgb(var(--line) / <alpha-value>)'
+          },
+          fontFamily: {
+            display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
+            body: ['"Instrument Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* THEME TOKENS (RGB triples so Tailwind opacity utilities work).
+       Light: cobalt blue hero, mint name, navy ring, mint content sections.
+       Dark: the palette flips – deep navy hero, light blue name, mint ring. */
+    :root {
+      --hero: 43 80 230;      /* cobalt blue */
+      --heroink: 208 236 207; /* mint text on hero (4.9:1 on the blue) */
+      --name: 208 236 207;    /* mint, giant name */
+      --ring: 10 14 40;       /* deep navy ring */
+      --bg: 208 236 207;      /* content sections */
+      --card: 232 246 231;
+      --ink: 17 17 17;
+      --muted: 58 66 58;
+      --line: 17 17 17;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --hero: 10 13 26;
+        --heroink: 208 236 207;
+        --name: 108 139 255;
+        --ring: 208 236 207;
+        --bg: 16 20 36;
+        --card: 24 29 50;
+        --ink: 230 245 229;
+        --muted: 170 190 170;
+        --line: 208 236 207;
+      }
+    }
+    .name-fill { fill: rgb(var(--name)); }
+    .ring-stroke { stroke: rgb(var(--ring)); }
+
+    /* One motion moment: the inner arc of the ring slowly turns. Off for reduced-motion users. */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .spin { transform-origin: 200px 200px; animation: spin 14s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    }
+    :focus-visible { outline: 3px solid rgb(var(--ink)); outline-offset: 3px; }
+    .pill :focus-visible, .pill:focus-visible { outline-color: rgb(var(--hero)); outline-offset: 2px; }
+    section[id] { scroll-margin-top: 1rem; }
+  </style>
+</head>
+
+<body class="bg-bg font-body leading-relaxed text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">Skip to content</a>
+
+  <!-- NAV: stays at the bottom-left like the reference, links to page fragments -->
+  <nav aria-label="Main" class="pill fixed bottom-4 left-4 z-40 rounded-full bg-ink px-5 py-2 text-bg shadow-lg">
+    <ul class="flex gap-5 text-sm font-medium">
+      <li><a class="underline-offset-4 hover:underline" href="#work">Work</a></li>
+      <li><a class="underline-offset-4 hover:underline" href="#fit">Fit</a></li>
+      <li><a class="underline-offset-4 hover:underline" href="#about">About</a></li>
+      <li><a class="underline-offset-4 hover:underline" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <!-- HERO: full screen, giant condensed name, ring graphic -->
+    <section id="top" class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-hero text-heroink">
+      <h1 class="relative z-10 px-3 pt-4 sm:px-5">
+        <span class="sr-only">Your Name</span>
+        <!-- Edit the text below. textLength stretches the name to fill the full width. -->
+        <svg aria-hidden="true" viewBox="0 0 1000 300" class="block w-full overflow-visible">
+          <text class="name-fill font-display" x="0" y="285" font-size="330" textLength="1000" lengthAdjust="spacingAndGlyphs">YOUR NAME</text>
+        </svg>
+      </h1>
+
+      <!-- Decorative ring -->
+      <svg aria-hidden="true" viewBox="0 0 400 400" class="pointer-events-none absolute bottom-0 left-1/2 w-[min(95vw,820px)] -translate-x-1/2 translate-y-[38%]">
+        <circle cx="200" cy="200" r="168" fill="none" stroke-width="44" class="ring-stroke"/>
+        <g class="spin"><path d="M200 58 A142 142 0 0 1 342 200" fill="none" stroke-width="44" class="ring-stroke"/></g>
+      </svg>
+
+      <div class="relative z-10 flex flex-col items-center gap-1 px-4 pb-20 text-center sm:pb-6">
+        <p class="max-w-md text-base font-medium">Creative developer · Brantford, Ontario</p> <!-- EDIT -->
+        <p class="text-sm">Freelance<br>Available for co-op from May 2027</p> <!-- EDIT -->
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" aria-labelledby="work-h">
+      <div class="mx-auto max-w-6xl px-6 py-24">
+        <h2 id="work-h" class="font-display text-6xl uppercase leading-none sm:text-8xl">Works</h2>
+        <p class="mt-4 max-w-xl text-lg text-muted">Three projects. Each shows the problem, what I did, and a link to check it yourself.</p>
+
+        <ul class="mt-12 divide-y divide-line/30 border-y border-line/30">
+          <!-- PROJECT 1 – duplicate this <li> for each project. Swap the SVG for <img src="img/x.jpg" alt="describe the screenshot"> -->
+          <li class="grid gap-8 py-10 md:grid-cols-5">
+            <figure class="md:col-span-2">
+              <svg role="img" aria-label="Placeholder preview of the project 1 homepage" viewBox="0 0 400 250" class="w-full rounded-lg border border-line/30 bg-card">
+                <rect x="24" y="24" width="180" height="22" rx="4" fill="rgb(var(--ink))"/>
+                <rect x="24" y="64" width="300" height="12" rx="3" fill="rgb(var(--line) / .3)"/>
+                <rect x="24" y="86" width="240" height="12" rx="3" fill="rgb(var(--line) / .3)"/>
+                <rect x="24" y="130" width="110" height="96" rx="6" fill="rgb(var(--line) / .3)"/>
+                <rect x="146" y="130" width="110" height="96" rx="6" fill="rgb(var(--line) / .3)"/>
+                <rect x="268" y="130" width="110" height="96" rx="6" fill="rgb(var(--line) / .3)"/>
+              </svg>
+              <figcaption class="mt-2 text-sm text-muted">Replace with a real screenshot.</figcaption>
+            </figure>
+            <article class="md:col-span-3">
+              <h3 class="font-display text-4xl uppercase leading-none sm:text-5xl">Project one name</h3>
+              <p class="mt-2 text-sm text-muted">Course project · Team of 4 · 2026</p>
+              <dl class="mt-5 space-y-3">
+                <div><dt class="font-semibold">Problem</dt><dd class="text-muted">One sentence on who needed what.</dd></div>
+                <div><dt class="font-semibold">What I did</dt><dd class="text-muted">Your role: layout, Tailwind theme, accessibility fixes, deployment.</dd></div>
+                <div><dt class="font-semibold">Result</dt><dd class="text-muted">A measurable outcome, such as “AXE reports 0 violations”.</dd></div>
+              </dl>
+              <p class="mt-5 text-sm text-muted">HTML · Tailwind CSS · JavaScript · GitHub Pages</p>
+              <p class="mt-5 flex gap-6 font-medium">
+                <a class="underline underline-offset-4" href="#">Live site<span class="sr-only"> for project one</span></a>
+                <a class="underline underline-offset-4" href="#">Source code<span class="sr-only"> for project one</span></a>
+              </p>
+            </article>
+          </li>
+
+          <li class="grid gap-8 py-10 md:grid-cols-5">
+            <figure class="md:col-span-2">
+              <svg role="img" aria-label="Placeholder preview of the project 2 dashboard" viewBox="0 0 400 250" class="w-full rounded-lg border border-line/30 bg-card">
+                <rect x="24" y="24" width="352" height="30" rx="4" fill="rgb(var(--line) / .3)"/>
+                <rect x="24" y="74" width="170" height="150" rx="6" fill="rgb(var(--line) / .3)"/>
+                <rect x="206" y="74" width="170" height="68" rx="6" fill="rgb(var(--ink))"/>
+                <rect x="206" y="156" width="170" height="68" rx="6" fill="rgb(var(--line) / .3)"/>
+              </svg>
+              <figcaption class="mt-2 text-sm text-muted">Replace with a real screenshot.</figcaption>
+            </figure>
+            <article class="md:col-span-3">
+              <h3 class="font-display text-4xl uppercase leading-none sm:text-5xl">Project two name</h3>
+              <p class="mt-2 text-sm text-muted">Benchmark study · Solo · 2026</p>
+              <dl class="mt-5 space-y-3">
+                <div><dt class="font-semibold">Problem</dt><dd class="text-muted">What you were comparing or fixing.</dd></div>
+                <div><dt class="font-semibold">What I did</dt><dd class="text-muted">Methods, tools, and decisions you made.</dd></div>
+                <div><dt class="font-semibold">Result</dt><dd class="text-muted">What changed because of your work.</dd></div>
+              </dl>
+              <p class="mt-5 text-sm text-muted">Figma · User research · Accessibility audit</p>
+              <p class="mt-5 font-medium"><a class="underline underline-offset-4" href="#">Case study<span class="sr-only"> for project two</span></a></p>
+            </article>
+          </li>
+
+          <li class="grid gap-8 py-10 md:grid-cols-5">
+            <figure class="md:col-span-2">
+              <svg role="img" aria-label="Placeholder preview of the project 3 product page" viewBox="0 0 400 250" class="w-full rounded-lg border border-line/30 bg-card">
+                <circle cx="110" cy="125" r="70" fill="rgb(var(--ink))"/>
+                <rect x="210" y="70" width="160" height="16" rx="3" fill="rgb(var(--line) / .3)"/>
+                <rect x="210" y="98" width="130" height="12" rx="3" fill="rgb(var(--line) / .3)"/>
+                <rect x="210" y="170" width="100" height="36" rx="6" fill="rgb(var(--ink))"/>
+              </svg>
+              <figcaption class="mt-2 text-sm text-muted">Replace with a real screenshot.</figcaption>
+            </figure>
+            <article class="md:col-span-3">
+              <h3 class="font-display text-4xl uppercase leading-none sm:text-5xl">Project three name</h3>
+              <p class="mt-2 text-sm text-muted">Group project · Team of 5 · 2026</p>
+              <dl class="mt-5 space-y-3">
+                <div><dt class="font-semibold">Problem</dt><dd class="text-muted">The need behind the project.</dd></div>
+                <div><dt class="font-semibold">What I did</dt><dd class="text-muted">Your contribution, in plain verbs.</dd></div>
+                <div><dt class="font-semibold">Result</dt><dd class="text-muted">The outcome or what you learned.</dd></div>
+              </dl>
+              <p class="mt-5 text-sm text-muted">Prototyping · Writing · Teamwork</p>
+              <p class="mt-5 font-medium"><a class="underline underline-offset-4" href="#">Read the report<span class="sr-only"> for project three</span></a></p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FIT: helps a hiring manager validate requirements quickly -->
+    <section id="fit" aria-labelledby="fit-h" class="bg-hero text-heroink">
+      <div class="mx-auto max-w-6xl px-6 py-24">
+        <h2 id="fit-h" class="font-display text-6xl uppercase leading-none sm:text-8xl">What I bring</h2>
+        <p class="mt-4 max-w-xl text-lg">Match these to your job posting. Each skill links to proof.</p>
+        <dl class="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+          <div class="border-t-2 border-heroink pt-4">
+            <dt class="font-display text-3xl uppercase">Front-end development</dt>
+            <dd class="mt-1">Semantic HTML, Tailwind CSS, responsive layouts. See <a class="underline underline-offset-4" href="#work">project one</a>.</dd>
+          </div>
+          <div class="border-t-2 border-heroink pt-4">
+            <dt class="font-display text-3xl uppercase">Accessibility</dt>
+            <dd class="mt-1">Checked with AXE, keyboard friendly, light and dark themes. See <a class="underline underline-offset-4" href="#axe">my AXE results</a>.</dd>
+          </div>
+          <div class="border-t-2 border-heroink pt-4">
+            <dt class="font-display text-3xl uppercase">UX research</dt>
+            <dd class="mt-1">Benchmarking, usability testing, turning findings into design changes. See <a class="underline underline-offset-4" href="#work">project two</a>.</dd>
+          </div>
+          <div class="border-t-2 border-heroink pt-4">
+            <dt class="font-display text-3xl uppercase">Collaboration</dt>
+            <dd class="mt-1">Git and GitHub workflow, group deliverables, clear written updates. See <a class="underline underline-offset-4" href="#work">project three</a>.</dd>
+          </div>
+        </dl>
+
+        <div id="axe" class="mt-16 border-t-2 border-heroink pt-8">
+          <h3 class="font-display text-3xl uppercase">Accessibility check</h3>
+          <p class="mt-2 max-w-xl">Add your AXE screenshot here once you have run it.</p>
+          <!-- <img src="img/axe-results.png" alt="AXE DevTools report showing 0 violations for this page" class="mt-6 max-w-full rounded-lg border-2 border-heroink"> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-h">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-5">
+        <div class="md:col-span-2">
+          <h2 id="about-h" class="font-display text-6xl uppercase leading-none sm:text-8xl">About</h2>
+          <svg role="img" aria-label="Placeholder for a portrait photo of Your Name" viewBox="0 0 300 340" class="mt-8 w-full max-w-xs rounded-lg border border-line/30 bg-card">
+            <circle cx="150" cy="130" r="56" fill="rgb(var(--line) / .3)"/>
+            <path d="M50 330c0-70 45-110 100-110s100 40 100 110z" fill="rgb(var(--line) / .3)"/>
+          </svg>
+        </div>
+        <div class="space-y-5 text-lg md:col-span-3">
+          <p>I study <strong>User Experience Design</strong> at Wilfrid Laurier University. <!-- EDIT: program, year --></p>
+          <p class="text-muted">Write two or three short paragraphs: what you care about in design, how you work with a team, and what you want to learn next. Keep sentences short and specific.</p>
+          <p><a class="font-medium underline underline-offset-4" href="#">Download my résumé (PDF)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-h" class="bg-hero text-heroink">
+      <div class="mx-auto max-w-6xl px-6 pb-32 pt-24">
+        <h2 id="contact-h" class="font-display text-[clamp(3.5rem,13vw,10rem)] uppercase leading-[0.9]">Let’s work together</h2>
+        <p class="mt-6 max-w-xl text-xl">Send me the role and the team. I reply within two days.</p>
+        <p class="mt-8"><a class="inline-block rounded-full bg-heroink px-7 py-3 font-semibold text-hero" href="mailto:you@example.com">Email me</a></p>
+        <ul class="mt-8 flex flex-wrap gap-6 font-medium">
+          <li><a class="underline underline-offset-4" href="https://github.com/your-username">GitHub</a></li>
+          <li><a class="underline underline-offset-4" href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-bg">
+    <p class="mx-auto max-w-6xl px-6 py-8 pb-20 text-sm text-muted">© 2026 Your Name. Built with Tailwind CSS and AI assistance. Layout inspired by <a class="underline underline-offset-4" href="https://www.dionpieters.dev/">dionpieters.dev</a>.</p>
+  </footer>
+</body>
+</html>
